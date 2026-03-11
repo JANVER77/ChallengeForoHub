@@ -8,6 +8,7 @@ import com.alura.ChallengeForoHub.repositories.RespuestaRepository;
 import com.alura.ChallengeForoHub.repositories.TopicoRepository;
 import com.alura.ChallengeForoHub.repositories.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -26,9 +27,9 @@ public class RespuestaService {
     private UsuarioRepository usuarioRepository;
 
     @Autowired
+    @Lazy
     private TopicoService topicoService;
-    @Autowired
-    private RespuestaService respuestaService;
+
 
     public RespuestaRpDTO crear(RespuestaRqDTO respuestaRq, Long autorId){
         var topico = topicoRepository.findById(respuestaRq.topicoId())

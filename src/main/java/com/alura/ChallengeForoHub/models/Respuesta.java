@@ -19,12 +19,14 @@ public class Respuesta {
     private String mensaje;
 
     @ManyToOne
+    @JoinColumn(name = "topico")
     private Topico topico;
 
     @Column(name = "fechacreacion")
     private LocalDateTime fechaCreacion;
 
     @ManyToOne
+    @JoinColumn(name = "autor")
     private Usuario autor;
 
     private Boolean estado;
@@ -36,6 +38,4 @@ public class Respuesta {
         this.autor = autor;
         this.estado = false;
     }
-
-
 }

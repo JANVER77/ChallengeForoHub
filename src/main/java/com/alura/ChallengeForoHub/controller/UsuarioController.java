@@ -6,13 +6,11 @@ import com.alura.ChallengeForoHub.services.UsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import java.net.URI;
+import java.util.List;
 
 
 @RestController
@@ -30,4 +28,24 @@ public class UsuarioController {
                 .toUri();
         return ResponseEntity.created(url).body(response);
     }
+
+    @GetMapping
+    public ResponseEntity<List<UsuarioRpDTO>> listarUsuarios() {
+        List<UsuarioRpDTO> response = usuarioService.listarTodos();
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<UsuarioRpDTO> buscarPorId(@PathVariable Long id) {
+        UsuarioRpDTO response = usuarioService.buscarPorId(id);
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/{usuarioId}/perfiles/{perfilId}")
+    public ResponseEntity<UsuarioRpDTO> asignarPerfil(@PathVariable Long usuarioId, @PathVariable Long perfilId) {
+        var response = usuarioService.asignarPerfil(usuarioId, perfilId);
+        return ResponseEntity.ok(response);
+    }
+
+
 }

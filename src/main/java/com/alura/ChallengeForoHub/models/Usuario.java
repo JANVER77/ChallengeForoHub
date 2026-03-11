@@ -15,7 +15,7 @@ import java.util.Set;
 @AllArgsConstructor
 @EqualsAndHashCode(of = "id")
 public class Usuario {
-    @id
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String nombre;
@@ -26,7 +26,7 @@ public class Usuario {
     private String contrasena;
 
     @ManyToMany
-    @JoinTable(name = "perfilUsuario",
+    @JoinTable(name = "usuarioPerfil",
     joinColumns = @JoinColumn(name = "usuario_id"),
     inverseJoinColumns = @JoinColumn(name = "perfil_id"))
     private Set<Perfil> perfiles = new HashSet<>();
@@ -35,11 +35,12 @@ public class Usuario {
     private List<Topico> topicos;
 
     @OneToMany(mappedBy = "autor")
-    private List<Usuario> usuarios;
+    private List<Respuesta> respuestas;
 
     public Usuario(String nombre, String correo, String contrasena) {
         this.nombre = nombre;
         this.correo = correo;
         this.contrasena = contrasena;
     }
+
 }

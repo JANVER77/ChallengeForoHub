@@ -35,7 +35,7 @@ public class UsuarioService {
         usuario.setCorreo(usuarioRq.email());
         usuario.setContrasena(passwordEncoder.encode(usuarioRq.contrasena()));
 
-        var perfilUsuario = perfilRepository.findByNombre("ROLE_USER")
+        var perfilUsuario = perfilRepository.findByPerfil("ROLE_USER")
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
         usuario.setPerfiles(Set.of(perfilUsuario));
 
@@ -68,5 +68,11 @@ public class UsuarioService {
         var actualizarPerfil = usuarioRepository.save(usuario);
 
         return UsuarioRpDTO.fromEntity(actualizarPerfil);
+    }
+
+    public List<UsuarioRpDTO> listarTodos() {
+        return usuarioRepository.findAll().stream()
+                .map(UsuarioRpDTO::fromEntity)
+                .collect(Collectors.toList());
     }
 }

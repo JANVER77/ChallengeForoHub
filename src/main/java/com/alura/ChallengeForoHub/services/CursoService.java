@@ -1,6 +1,7 @@
 package com.alura.ChallengeForoHub.services;
 
 import com.alura.ChallengeForoHub.dto.curso.CursoRpDTO;
+import com.alura.ChallengeForoHub.dto.curso.CursoRqDTO;
 import com.alura.ChallengeForoHub.models.Curso;
 import com.alura.ChallengeForoHub.repositories.CursoRepository;
 import com.alura.ChallengeForoHub.repositories.TopicoRepository;
@@ -18,7 +19,7 @@ public class CursoService {
     @Autowired
     private TopicoRepository topicoRepository;
 
-    public CursoRpDTO crear(CursoRpDTO cursoRq) {
+    public CursoRpDTO crear(CursoRqDTO cursoRq) {
         if (cursoRepository.existsByNombre(cursoRq.nombre())){
             throw new RuntimeException("Curso ya existe");
         }
@@ -49,7 +50,7 @@ public class CursoService {
                 .collect(Collectors.toList());
     }
 
-    public  CursoRpDTO actualizar(Long id, CursoRpDTO cursoRq){
+    public  CursoRpDTO actualizar(Long id, CursoRqDTO cursoRq){
         var curso = cursoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Curso no encontrado"));
 

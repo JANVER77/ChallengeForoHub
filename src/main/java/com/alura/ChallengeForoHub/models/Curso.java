@@ -26,4 +26,6 @@ public class Curso {
         this.nombre = nombre;
         this.categoria = categoria;
     }
+
+
 }

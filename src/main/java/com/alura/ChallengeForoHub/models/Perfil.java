@@ -13,7 +13,7 @@ import java.util.Set;
 @AllArgsConstructor
 @EqualsAndHashCode(of = "id")
 public class Perfil {
-    @id
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String perfil;
@@ -24,4 +24,5 @@ public class Perfil {
     public Perfil(String perfil) {
         this.perfil = perfil;
     }
+
 }

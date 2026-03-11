@@ -27,12 +27,12 @@ public class TopicoService {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
-    public TopicoRpDTO crear(TopicoRpDTO request, Long autorId) {
+    public TopicoRpDTO crear(TopicoRqDTO request, Long autorId) {
 
-        Curso curso = cursoRepository.findById(request.id())
+        var curso = cursoRepository.findById(request.cursoId())
                 .orElseThrow(() -> new RuntimeException("Curso no encontrado"));
 
-        Usuario autor = usuarioRepository.findById(autorId)
+        var autor = usuarioRepository.findById(autorId)
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
 
         if (topicoRepository.existsByTitulo(request.titulo())) {
@@ -47,7 +47,7 @@ public class TopicoService {
         topico.setFechaCreacion(LocalDateTime.now());
         topico.setStatus(EstadoTopico.SIN_RESPUESTA);
 
-        Topico guardado = topicoRepository.save(topico);
+        var guardado = topicoRepository.save(topico);
 
         return TopicoRpDTO.desdeTopico(guardado);
     }
@@ -60,7 +60,7 @@ public class TopicoService {
     }
 
     public TopicoRpDTO buscarPorId(Long id) {
-        Topico topico = topicoRepository.findById(id)
+        var topico = topicoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Tópico no encontrado"));
         return TopicoRpDTO.desdeTopico(topico);
     }
@@ -80,7 +80,7 @@ public class TopicoService {
     }
 
     public TopicoRpDTO actualizar(Long id, TopicoRqDTO request, Long usuarioId) {
-        Topico topico = topicoRepository.findById(id)
+        var topico = topicoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Tópico no encontrado"));
 
         if (!topico.getAutor().getId().equals(usuarioId)) {
